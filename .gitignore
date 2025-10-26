@@ -1,0 +1,41 @@
+.DS_Store
+node_modules/
+dist/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+**/*.log
+
+tests/**/coverage/
+tests/e2e/reports
+selenium-debug.log
+
+# Editor directories and files
+.idea
+.vscode
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.local
+# Maven
+target/
+out/ 
+# Gradle
+.gradle/
+build/
+!gradle/wrapper/gradle-wrapper.jar
+# 编译类文件
+*.class
+ 
+# 日志文件
+*.log
+ 
+# 打包文件
+*.jar
+*.war
+*.ear
+ 
+# JVM崩溃日志
+hs_err_pid*
+replay_pid*

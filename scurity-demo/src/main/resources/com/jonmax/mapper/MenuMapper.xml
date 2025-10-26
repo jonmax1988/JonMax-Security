@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd" >
+<mapper namespace="com.jonmax.mapper.MenuMapper">
+    <select id="selectPermsByUserId" resultType="java.lang.String">
+        select  distinct tsm.perms
+        from
+                tb_sys_user_role tsur
+                left join tb_sys_role tsr on tsur.role_id = tsr.id
+                left join tb_sys_role_menu tsrm on tsrm.role_id = tsur.role_id
+                left join tb_sys_menu tsm on tsm.id = tsrm.menu_id
+       <where>
+          <if  test="userId  != null ">
+              tsur.user_id = #{userId}
+          </if>
+          and tsr.status = 0
+          and tsm.status = 0;
+       </where>
+    </select>
+</mapper>
